@@ -4,7 +4,7 @@ from enum import StrEnum
 from typing import Annotated
 
 from pydantic import (AwareDatetime, BaseModel, ConfigDict, EmailStr, Field, StrictInt,
-                      StringConstraints, field_validator)
+                      StringConstraints, field_validator, model_validator)
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 
@@ -69,3 +69,23 @@ class EventOut(EventIn):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+
+class EventSearch(BaseModel):
+    """Optional filters; only the ones supplied are applied."""
+
+    name: str | None = None
+    venue: str | None = None
+    category: Category | None = None
+    date_from: AwareDatetime | None = None
+    date_to: AwareDatetime | None = None
+    min_price: Decimal | None = Field(default=None, ge=0)
+    max_price: Decimal | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def ranges_are_ordered(self):
+        for low, high in (("date_from", "date_to"), ("min_price", "max_price")):
+            start, end = getattr(self, low), getattr(self, high)
+            if start is not None and end is not None and start > end:
+                raise ValueError(f"{low} must not be greater than {high}")
+        return self

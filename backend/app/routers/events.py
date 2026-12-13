@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app import schemas
@@ -13,6 +15,11 @@ ADMIN = [Depends(admin_user)]
 @router.get("", response_model=list[schemas.EventOut])
 def list_events(db: Session = Depends(get_db)):
     return events.list_upcoming(db)
+
+
+@router.get("/search", response_model=list[schemas.EventOut])
+def search_events(filters: Annotated[schemas.EventSearch, Query()], db: Session = Depends(get_db)):
+    return events.search(db, filters)
 
 
 @router.post("", status_code=201, response_model=schemas.EventOut, dependencies=ADMIN)

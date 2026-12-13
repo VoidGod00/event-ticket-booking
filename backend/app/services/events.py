@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.errors import Conflict, NotFound
 from app.models import Event
-from app.schemas import EventIn
+from app.schemas import EventIn, EventSearch
 
 
 def upcoming_query():
@@ -19,6 +19,26 @@ def upcoming_query():
 
 def list_upcoming(db: Session):
     return db.scalars(upcoming_query()).all()
+
+
+def search(db: Session, filters: EventSearch):
+    """Search upcoming events."""
+    conditions = []
+    if filters.name:
+        conditions.append(Event.name.icontains(filters.name, autoescape=True))
+    if filters.venue:
+        conditions.append(Event.venue.icontains(filters.venue, autoescape=True))
+    if filters.category:
+        conditions.append(Event.category == filters.category)
+    if filters.date_from:
+        conditions.append(Event.starts_at >= filters.date_from)
+    if filters.date_to:
+        conditions.append(Event.starts_at <= filters.date_to)
+    if filters.min_price is not None:
+        conditions.append(Event.price >= filters.min_price)
+    if filters.max_price is not None:
+        conditions.append(Event.price <= filters.max_price)
+    return db.scalars(upcoming_query().where(*conditions)).all()
 
 
 def get_event(db: Session, event_id: int, *, lock: bool = False) -> Event:
