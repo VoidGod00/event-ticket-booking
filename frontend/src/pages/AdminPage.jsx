@@ -16,7 +16,6 @@ export default function AdminPage() {
   )
   useEffect(() => { load() }, [load])
 
-  /** Run one admin action, report the outcome and refresh. Returns true on success. */
   async function run(path, options, success) {
     setMessage({})
     try {
