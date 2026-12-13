@@ -21,23 +21,22 @@ def list_upcoming(db: Session):
     return db.scalars(upcoming_query()).all()
 
 
+# One entry per filter: adding a new filter does not change search() itself.
+SEARCH_FILTERS = {
+    "name": lambda v: Event.name.icontains(v, autoescape=True),
+    "venue": lambda v: Event.venue.icontains(v, autoescape=True),
+    "category": lambda v: Event.category == v,
+    "date_from": lambda v: Event.starts_at >= v,
+    "date_to": lambda v: Event.starts_at <= v,
+    "min_price": lambda v: Event.price >= v,
+    "max_price": lambda v: Event.price <= v,
+}
+
+
 def search(db: Session, filters: EventSearch):
     """Search upcoming events."""
-    conditions = []
-    if filters.name:
-        conditions.append(Event.name.icontains(filters.name, autoescape=True))
-    if filters.venue:
-        conditions.append(Event.venue.icontains(filters.venue, autoescape=True))
-    if filters.category:
-        conditions.append(Event.category == filters.category)
-    if filters.date_from:
-        conditions.append(Event.starts_at >= filters.date_from)
-    if filters.date_to:
-        conditions.append(Event.starts_at <= filters.date_to)
-    if filters.min_price is not None:
-        conditions.append(Event.price >= filters.min_price)
-    if filters.max_price is not None:
-        conditions.append(Event.price <= filters.max_price)
+    conditions = [build(value) for field, build in SEARCH_FILTERS.items()
+                  if (value := getattr(filters, field)) not in (None, "")]
     return db.scalars(upcoming_query().where(*conditions)).all()
 
 
