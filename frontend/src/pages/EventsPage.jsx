@@ -7,7 +7,6 @@ import { CATEGORIES, money, title } from '../format.js'
 
 const EMPTY = { name: '', venue: '', category: '', date_from: '', date_to: '', min_price: '', max_price: '' }
 
-/** Build the list or search URL from the filled-in filters. */
 function eventsPath(filters) {
   const params = new URLSearchParams()
   Object.entries(filters).forEach(([key, value]) => {
