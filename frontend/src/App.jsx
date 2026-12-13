@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth.jsx'
+import Layout from './components/Layout.jsx'
 import AuthPage from './pages/AuthPage.jsx'
+import EventsPage from './pages/EventsPage.jsx'
 
 export default function App() {
   const { user } = useAuth()
@@ -13,9 +15,11 @@ export default function App() {
     )
   }
   return (
-    <Routes>
-      <Route path="/" element={<main><h1>Upcoming events</h1></main>} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <Layout>
+      <Routes>
+        <Route path="/" element={<EventsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Layout>
   )
 }
