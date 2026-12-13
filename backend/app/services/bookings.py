@@ -1,4 +1,3 @@
-"""Booking rules."""
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -8,7 +7,6 @@ from app.services.events import get_event
 
 
 def book(db: Session, user: User, event_id: int, tickets: int) -> Booking:
-    """Book tickets while holding a lock on the event, so seats cannot be oversold."""
     event = get_event(db, event_id, lock=True)
     if event.has_started():
         raise Conflict("This event has already started and cannot be booked")
