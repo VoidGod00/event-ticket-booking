@@ -105,4 +105,5 @@ class BookingOut(BaseModel):
     total_price: Decimal
     booked_at: datetime
     status: str
+    can_cancel: bool
     event: EventOut

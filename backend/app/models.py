@@ -53,3 +53,7 @@ class Booking(Base):
     booked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     status: Mapped[str] = mapped_column(String(10), default="confirmed")
     event: Mapped[Event] = relationship(lazy="joined", innerjoin=True)
+
+    @property
+    def can_cancel(self) -> bool:
+        return self.status == "confirmed" and not self.event.has_started()

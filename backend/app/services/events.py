@@ -1,12 +1,12 @@
 """Event management rules."""
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.errors import Conflict, NotFound
-from app.models import Event
+from app.models import Booking, Event
 from app.schemas import EventIn, EventSearch
 
 
@@ -73,5 +73,9 @@ def update_event(db: Session, event_id: int, data: EventIn) -> Event:
 
 
 def delete_event(db: Session, event_id: int) -> None:
-    get_event(db, event_id, lock=True).deleted_at = datetime.now(timezone.utc)
+    """Hide the event. Bookings are kept; future ones are marked cancelled."""
+    event = get_event(db, event_id, lock=True)
+    event.deleted_at = datetime.now(timezone.utc)
+    if not event.has_started():
+        db.execute(update(Booking).where(Booking.event_id == event.id).values(status="cancelled"))
     db.commit()
