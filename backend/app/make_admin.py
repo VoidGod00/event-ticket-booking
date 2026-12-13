@@ -1,4 +1,3 @@
-"""Promote a registered user to admin: python -m app.make_admin you@example.com"""
 import sys
 
 from sqlalchemy import update
