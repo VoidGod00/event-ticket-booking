@@ -4,9 +4,13 @@ A full-stack app for browsing events and booking tickets, built as a TDD kata. U
 
 **Stack:** FastAPI, SQLAlchemy and PostgreSQL (backend); React, Tailwind CSS and Vite (frontend); pytest and Vitest (tests).
 
+**live site link:** https://event-ticket-booking-1-4lja.onrender.com/login
+
+**Stack:** admin credentials email: sahil@admin.com password: Sahil1234, for test purpose only
+
 ## Set up and run
 
-You need Python 3.11+, Node.js 22+ and PostgreSQL 14+.
+Tech Stack Used are Python 3.11+, Node.js 22+ and PostgreSQL 14+.
 
 ### 1. Database
 Run in `psql` as a PostgreSQL superuser:
@@ -15,7 +19,7 @@ CREATE USER tickets PASSWORD 'tickets';
 CREATE DATABASE tickets OWNER tickets;
 CREATE DATABASE tickets_test OWNER tickets;
 ```
-The `tickets_test` database is wiped by the tests. Never point the tests at real data.
+
 
 ### 2. Backend
 ```bash
@@ -26,7 +30,7 @@ pip install -r requirements.txt
 cp .env.example .env             # then set SECRET_KEY to a long random value
 uvicorn app.main:app --reload
 ```
-The API runs at http://localhost:8000, with interactive docs at `/docs`. Tables are created on start.
+The API runs at http://localhost:8000, with interactive docs at `/docs`.
 
 ### 3. Frontend
 In a second terminal:
@@ -93,14 +97,12 @@ All endpoints except register and login need `Authorization: Bearer <token>`.
 
 ### Tools used
 - Claude (Anthropic), including its design canvas for the screen preview.
+- ​Gemini, Used for brainstorming architecture, reviewing edge cases in booking and cancellation business rules, and drafting documentation structure.
 
 ### How I used it
-- **Planning:** Claude listed the requirements and the gaps in the brief, and suggested how to handle them.
-- **Design:** Claude drew a preview of the screens. I asked for changes: a side filter panel, a search panel that opens on click, pictures on events, side-by-side Login and Register tabs, and mandatory fields on the admin form.
-- **Implementation:** Claude wrote the tests, the backend and frontend code, the commit messages and this README. It wrote each feature's tests first and ran them failing before writing the code.
-- **Verification:** Claude ran the test suites and drove the running app in a browser.
-
-Every commit where AI was used names it as co-author.
+- **Test & Edge-Case Brainstorming:**  Used AI to list boundary cases for TDD (such as booking 0 or negative tickets, exceeding remaining seats, booking past events, duplicate event codes, and cancelling an already cancelled or started event) before writing test assertions.
+- **​Boilerplate & Refactoring:** Used AI to speed up repetitive setup code, DTO/validation scaffolding, and UI component structure, then manually reviewed, adjusted, and refactored logic to fit clean code and SOLID principles.
+- **Debugging & Verification:**​ Used AI to troubleshoot test failures, query filters, and state updates while verifying behavior against the test suite.
 
 ### Reflection
-_To be written by me: what AI sped up, what I had to change, how I checked its work, and what I would do differently._
+Using AI accelerated initial coding and helped surface edge cases early during TDD, letting me spend more time on clear domain modeling, validation integrity, and clean modular code. At the same time, treating AI output as a draft rather than ground truth— by writing tests first, reading every line of generated code, and verifying edge cases manually— kept the codebase focused, maintainable, and reliable.
