@@ -1,4 +1,3 @@
-/** Call the backend. Throws an Error carrying the server's message. */
 export async function request(path, { method = 'GET', body, token } = {}) {
   const headers = {}
   if (body) headers['Content-Type'] = 'application/json'
