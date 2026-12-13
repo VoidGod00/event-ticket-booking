@@ -54,6 +54,9 @@ class Category(StrEnum):
     THEATRE = "theatre"
 
 
+MAX_SEATS = 1_000_000
+
+
 class EventIn(BaseModel):
     """Every field is mandatory."""
 
@@ -63,7 +66,7 @@ class EventIn(BaseModel):
     category: Category
     starts_at: AwareDatetime
     price: Decimal = Field(ge=0, max_digits=10, decimal_places=2)
-    seats_available: StrictInt = Field(ge=0, le=1_000_000)
+    seats_available: StrictInt = Field(ge=0, le=MAX_SEATS)
 
 
 class EventOut(EventIn):
@@ -107,3 +110,7 @@ class BookingOut(BaseModel):
     status: str
     can_cancel: bool
     event: EventOut
+
+
+class SeatsIn(BaseModel):
+    seats: StrictInt = Field(ge=1, le=MAX_SEATS)

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.errors import Conflict, NotFound
 from app.models import Booking, Event
-from app.schemas import EventIn, EventSearch
+from app.schemas import MAX_SEATS, EventIn, EventSearch
 
 
 def upcoming_query():
@@ -79,3 +79,12 @@ def delete_event(db: Session, event_id: int) -> None:
     if not event.has_started():
         db.execute(update(Booking).where(Booking.event_id == event.id).values(status="cancelled"))
     db.commit()
+
+
+def add_seats(db: Session, event_id: int, seats: int) -> Event:
+    event = get_event(db, event_id, lock=True)
+    if event.seats_available + seats > MAX_SEATS:
+        raise Conflict(f"An event cannot have more than {MAX_SEATS} seats")
+    event.seats_available += seats
+    db.commit()
+    return event

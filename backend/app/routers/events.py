@@ -42,3 +42,8 @@ def delete(event_id: int, db: Session = Depends(get_db)):
 def book(event_id: int, data: schemas.BookingIn, db: Session = Depends(get_db),
          user: User = Depends(current_user)):
     return bookings.book(db, user, event_id, data.tickets)
+
+
+@router.post("/{event_id}/add-seats", response_model=schemas.EventOut, dependencies=ADMIN)
+def add_seats(event_id: int, data: schemas.SeatsIn, db: Session = Depends(get_db)):
+    return events.add_seats(db, event_id, data.seats)
