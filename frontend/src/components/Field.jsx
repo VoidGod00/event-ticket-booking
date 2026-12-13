@@ -1,6 +1,5 @@
 import { useId } from 'react'
 
-/** A labelled input, or a select when `children` (options) are given. */
 export default function Field({ label, children, className = '', ...props }) {
   const id = useId()
   const Control = children ? 'select' : 'input'
