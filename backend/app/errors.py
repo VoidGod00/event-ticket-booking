@@ -1,5 +1,3 @@
-"""Domain errors, translated to HTTP responses in one place."""
-
 
 class AppError(Exception):
     status_code = 400
