@@ -1,0 +1,30 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app import schemas
+from app.database import get_db
+from app.deps import admin_user, current_user
+from app.services import events
+
+router = APIRouter(prefix="/api/events", tags=["events"], dependencies=[Depends(current_user)])
+ADMIN = [Depends(admin_user)]
+
+
+@router.get("", response_model=list[schemas.EventOut])
+def list_events(db: Session = Depends(get_db)):
+    return events.list_upcoming(db)
+
+
+@router.post("", status_code=201, response_model=schemas.EventOut, dependencies=ADMIN)
+def create(data: schemas.EventIn, db: Session = Depends(get_db)):
+    return events.create_event(db, data)
+
+
+@router.put("/{event_id}", response_model=schemas.EventOut, dependencies=ADMIN)
+def update(event_id: int, data: schemas.EventIn, db: Session = Depends(get_db)):
+    return events.update_event(db, event_id, data)
+
+
+@router.delete("/{event_id}", status_code=204, dependencies=ADMIN)
+def delete(event_id: int, db: Session = Depends(get_db)):
+    events.delete_event(db, event_id)
