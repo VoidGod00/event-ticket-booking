@@ -1,4 +1,3 @@
-"""Request dependencies for authentication and authorisation."""
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
