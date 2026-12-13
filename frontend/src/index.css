@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #3b36d9;
+  --color-brand-dark: #25219a;
+  --color-ink: #16182b;
+  --color-ground: #f4f5f7;
+  --font-sans: Inter, sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+}
+
+@layer base {
+  body { @apply bg-ground text-ink; }
+  h1, h2 { @apply font-display font-bold; }
+}
+
+@utility card { @apply rounded-2xl border border-slate-200 bg-white; }
+@utility btn { @apply h-11 cursor-pointer rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600; }
+@utility btn-ghost { @apply h-11 cursor-pointer rounded-lg border border-slate-400 bg-white px-4 text-sm font-semibold hover:bg-slate-100; }
+@utility input { @apply h-11 w-full rounded-lg border border-slate-400 bg-white px-3; }
