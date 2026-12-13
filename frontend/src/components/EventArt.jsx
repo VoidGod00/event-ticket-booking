@@ -1,4 +1,3 @@
-/** One original illustration per category, so no image field is needed. */
 const ART = {
   concert: <><rect width="320" height="140" fill="#2A1F5C" /><path d="M60 0L20 140H130Z M260 0L190 140H300Z" fill="#fff" opacity=".12" /><g fill="#FFC857"><circle cx="135" cy="100" r="14" /><circle cx="185" cy="90" r="14" /><path d="M145 100V45L199 33V90H193V47L151 56V100Z" /></g></>,
   conference: <><rect width="320" height="140" fill="#0F4C5C" /><rect x="90" y="18" width="140" height="68" rx="4" fill="#E8F1F2" /><path d="M106 68L135 48L162 58L210 32" stroke="#0F4C5C" strokeWidth="5" fill="none" /><g fill="#7FB7BE">{[60, 110, 160, 210, 260].map((x, i) => <circle key={x} cx={x} cy={i % 2 ? 126 : 120} r="14" />)}</g></>,
