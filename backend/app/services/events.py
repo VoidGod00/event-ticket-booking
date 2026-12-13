@@ -1,4 +1,3 @@
-"""Event management rules."""
 from datetime import datetime, timezone
 
 from sqlalchemy import select, update
@@ -11,7 +10,6 @@ from app.schemas import MAX_SEATS, EventIn, EventSearch
 
 
 def upcoming_query():
-    """Base query for events that exist and have not started."""
     return (select(Event)
             .where(Event.deleted_at.is_(None), Event.starts_at > datetime.now(timezone.utc))
             .order_by(Event.starts_at, Event.id))
@@ -20,8 +18,6 @@ def upcoming_query():
 def list_upcoming(db: Session):
     return db.scalars(upcoming_query()).all()
 
-
-# One entry per filter: adding a new filter does not change search() itself.
 SEARCH_FILTERS = {
     "name": lambda v: Event.name.icontains(v, autoescape=True),
     "venue": lambda v: Event.venue.icontains(v, autoescape=True),
@@ -34,14 +30,12 @@ SEARCH_FILTERS = {
 
 
 def search(db: Session, filters: EventSearch):
-    """Search upcoming events."""
     conditions = [build(value) for field, build in SEARCH_FILTERS.items()
                   if (value := getattr(filters, field)) not in (None, "")]
     return db.scalars(upcoming_query().where(*conditions)).all()
 
 
 def get_event(db: Session, event_id: int, *, lock: bool = False) -> Event:
-    """Fetch a live event; `lock` holds the row until the transaction ends."""
     query = select(Event).where(Event.id == event_id, Event.deleted_at.is_(None))
     event = db.scalar(query.with_for_update() if lock else query)
     if event is None:
@@ -72,7 +66,6 @@ def update_event(db: Session, event_id: int, data: EventIn) -> Event:
 
 
 def delete_event(db: Session, event_id: int) -> None:
-    """Hide the event. Bookings are kept; future ones are marked cancelled."""
     event = get_event(db, event_id, lock=True)
     event.deleted_at = datetime.now(timezone.utc)
     if not event.has_started():
