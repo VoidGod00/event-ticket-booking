@@ -75,7 +75,6 @@ class EventOut(EventIn):
 
 
 class EventSearch(BaseModel):
-    """Optional filters; only the ones supplied are applied."""
 
     name: str | None = None
     venue: str | None = None
