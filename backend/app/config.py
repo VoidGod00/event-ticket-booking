@@ -1,4 +1,3 @@
-"""Settings read from environment variables or a local .env file."""
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
