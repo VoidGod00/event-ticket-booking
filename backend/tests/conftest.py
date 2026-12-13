@@ -1,4 +1,3 @@
-"""Shared fixtures. Tests run against a real PostgreSQL database."""
 import os
 from datetime import datetime, timedelta, timezone
 
