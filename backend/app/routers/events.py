@@ -6,7 +6,8 @@ from sqlalchemy.orm import Session
 from app import schemas
 from app.database import get_db
 from app.deps import admin_user, current_user
-from app.services import events
+from app.models import User
+from app.services import bookings, events
 
 router = APIRouter(prefix="/api/events", tags=["events"], dependencies=[Depends(current_user)])
 ADMIN = [Depends(admin_user)]
@@ -35,3 +36,9 @@ def update(event_id: int, data: schemas.EventIn, db: Session = Depends(get_db)):
 @router.delete("/{event_id}", status_code=204, dependencies=ADMIN)
 def delete(event_id: int, db: Session = Depends(get_db)):
     events.delete_event(db, event_id)
+
+
+@router.post("/{event_id}/book", status_code=201, response_model=schemas.BookingOut)
+def book(event_id: int, data: schemas.BookingIn, db: Session = Depends(get_db),
+         user: User = Depends(current_user)):
+    return bookings.book(db, user, event_id, data.tickets)

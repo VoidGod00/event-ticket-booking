@@ -1,4 +1,5 @@
 """Request and response shapes."""
+from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 from typing import Annotated
@@ -89,3 +90,19 @@ class EventSearch(BaseModel):
             if start is not None and end is not None and start > end:
                 raise ValueError(f"{low} must not be greater than {high}")
         return self
+
+
+class BookingIn(BaseModel):
+    tickets: StrictInt = Field(ge=1)
+
+
+class BookingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+    tickets: int
+    total_price: Decimal
+    booked_at: datetime
+    status: str
+    event: EventOut
