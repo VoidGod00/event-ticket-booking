@@ -1,4 +1,3 @@
-"""Password hashing and JSON Web Tokens."""
 from datetime import datetime, timedelta, timezone
 
 import bcrypt
@@ -25,7 +24,6 @@ def create_token(user_id: int) -> str:
 
 
 def read_token(token: str) -> int:
-    """Return the user id inside a valid token."""
     try:
         payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM],
                              options={"require": ["sub", "exp"]})
